@@ -70,6 +70,56 @@
           "timezone": "Europe/Warsaw"
         }
       ]
+    },
+    {
+      "id": "ekstraklasa_teams",
+      "type": "team_subscription",
+      "title": "Drużyny Ekstraklasy",
+      "description": "Subskrybuj mecze swojej ulubionej drużyny",
+      "icon": "⚽",
+      "isExpandable": true,
+      "teams": [
+        {
+          "id": "legia",
+          "name": "Legia Warszawa",
+          "logo": "🟢⚪"
+        },
+        {
+          "id": "lech",
+          "name": "Lech Poznań",
+          "logo": "🔵⚪"
+        },
+        {
+          "id": "rakow",
+          "name": "Raków Częstochowa",
+          "logo": "🔴🔵"
+        },
+        {
+          "id": "pogon",
+          "name": "Pogoń Szczecin",
+          "logo": "🔵🔴"
+        },
+        {
+          "id": "jagiellonia",
+          "name": "Jagiellonia Białystok",
+          "logo": "🔴🟡"
+        },
+        {
+          "id": "slask",
+          "name": "Śląsk Wrocław",
+          "logo": "🟢⚪"
+        },
+        {
+          "id": "cracovia",
+          "name": "Cracovia",
+          "logo": "🔴⚪"
+        },
+        {
+          "id": "wisla",
+          "name": "Wisła Kraków",
+          "logo": "🔵⚪"
+        }
+      ]
     }
   ]
 }

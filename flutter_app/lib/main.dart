@@ -43,6 +43,22 @@ class HomePage extends StatelessWidget {
         title: Text(state.config.appName),
         elevation: 2,
         actions: [
+          if (state.subscriptions.any((s) => s.teamId != null))
+            IconButton(
+              icon: const Icon(Icons.refresh),
+              onPressed: () async {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Odświeżanie meczów...')),
+                );
+                await state.refreshAllTeamMatches();
+                if (context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('✅ Mecze zostały zaktualizowane')),
+                  );
+                }
+              },
+              tooltip: 'Odśwież mecze drużyn',
+            ),
           IconButton(
             icon: const Icon(Icons.settings),
             onPressed: () {
@@ -62,8 +78,67 @@ class HomePage extends StatelessWidget {
               itemCount: tiles.length,
               itemBuilder: (context, index) {
                 final tile = tiles[index];
-                final isSubscribed = state.isSubscribed(tile.id);
 
+                // Expandable tile (with teams)
+                if (tile.isExpandable && tile.teams.isNotEmpty) {
+                  return Card(
+                    margin: const EdgeInsets.symmetric(vertical: 8),
+                    child: ExpansionTile(
+                      leading: Text(tile.icon, style: const TextStyle(fontSize: 32)),
+                      title: Text(
+                        tile.title,
+                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                      subtitle: Text(tile.description),
+                      children: tile.teams.map((team) {
+                        final isTeamSubscribed = state.isTeamSubscribed(tile.id, team.id);
+                        return FutureBuilder<List<Event>>(
+                          future: state.fetchTeamMatches(team.id),
+                          builder: (context, snapshot) {
+                            final matchCount = snapshot.data?.length ?? 0;
+                            final matchText = matchCount == 0 
+                                ? 'Brak nadchodzących meczów'
+                                : '$matchCount ${matchCount == 1 ? 'mecz' : matchCount < 5 ? 'mecze' : 'meczów'}';
+                            
+                            return ListTile(
+                              leading: Text(team.logo, style: const TextStyle(fontSize: 24)),
+                              title: Text(team.name),
+                              subtitle: snapshot.connectionState == ConnectionState.waiting
+                                  ? const Text('Ładowanie...')
+                                  : Text(matchText),
+                              trailing: IconButton(
+                                icon: Icon(
+                                  isTeamSubscribed ? Icons.notifications_active : Icons.notifications_outlined,
+                                  color: isTeamSubscribed ? Colors.green : Colors.grey,
+                                ),
+                                onPressed: () async {
+                                  if (isTeamSubscribed) {
+                                    await state.unsubscribeFromTeam(tile.id, team.id);
+                                    if (context.mounted) {
+                                      ScaffoldMessenger.of(context).showSnackBar(
+                                        SnackBar(content: Text('Anulowano subskrypcję: ${team.name}')),
+                                      );
+                                    }
+                                  } else {
+                                    await state.subscribeToTeam('user_demo', tile.id, team.id);
+                                    if (context.mounted) {
+                                      ScaffoldMessenger.of(context).showSnackBar(
+                                        SnackBar(content: Text('Zasubskrybowano: ${team.name}')),
+                                      );
+                                    }
+                                  }
+                                },
+                              ),
+                            );
+                          },
+                        );
+                      }).toList(),
+                    ),
+                  );
+                }
+
+                // Standard tile
+                final isSubscribed = state.isSubscribed(tile.id);
                 return Card(
                   margin: const EdgeInsets.symmetric(vertical: 8),
                   child: ListTile(
@@ -140,9 +215,19 @@ class HomePage extends StatelessWidget {
                       children: state.subscriptions.map((sub) {
                         final tile = state.config.tiles
                             .firstWhere((t) => t.id == sub.tileId);
+                        String title = tile.title;
+                        String icon = tile.icon;
+                        
+                        // If team subscription, show team name
+                        if (sub.teamId != null) {
+                          final team = tile.teams.firstWhere((t) => t.id == sub.teamId);
+                          title = team.name;
+                          icon = team.logo;
+                        }
+                        
                         return ListTile(
-                          leading: Text(tile.icon),
-                          title: Text(tile.title),
+                          leading: Text(icon),
+                          title: Text(title),
                           subtitle: Text(
                             'Od ${sub.subscribedAt.day}.${sub.subscribedAt.month}.${sub.subscribedAt.year}',
                           ),
