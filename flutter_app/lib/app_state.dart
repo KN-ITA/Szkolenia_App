@@ -102,11 +102,22 @@ class Subscription {
   });
 }
 
+class Settings {
+  String email;
+  bool enableEmailNotifications;
+
+  Settings({
+    this.email = '',
+    this.enableEmailNotifications = false,
+  });
+}
+
 class AppState extends ChangeNotifier {
   final AppConfig config;
   final FlutterLocalNotificationsPlugin _notifications =
       FlutterLocalNotificationsPlugin();
   final List<Subscription> _subscriptions = [];
+  final Settings settings = Settings();
 
   List<Subscription> get subscriptions => List.unmodifiable(_subscriptions);
 
@@ -141,6 +152,28 @@ class AppState extends ChangeNotifier {
     return _subscriptions.any((s) => s.tileId == tileId);
   }
 
+  void updateSettings({String? email, bool? enableEmailNotifications}) {
+    if (email != null) settings.email = email;
+    if (enableEmailNotifications != null) {
+      settings.enableEmailNotifications = enableEmailNotifications;
+    }
+    notifyListeners();
+  }
+
+  Future<void> _sendEmailNotification(Event event, Tile tile) async {
+    if (!settings.enableEmailNotifications || settings.email.isEmpty) {
+      return;
+    }
+
+    // Mock email sending - w produkcji użyj API backendu lub serwisu email
+    debugPrint('📧 Sending email to: ${settings.email}');
+    debugPrint('   Subject: ${tile.icon} ${event.title}');
+    debugPrint('   Body: Wydarzenie rozpocznie się za ${config.defaultOffsetMinutes} minut');
+    
+    // Tutaj dodaj rzeczywiste wysyłanie emaili przez API:
+    // await http.post('https://your-api.com/send-email', body: {...});
+  }
+
   Future<void> subscribe(String userId, String tileId) async {
     if (isSubscribed(tileId)) return;
 
@@ -158,6 +191,7 @@ class AppState extends ChangeNotifier {
     // Schedule notifications for all events in this tile
     for (final event in tile.events) {
       await _scheduleNotification(event, tile);
+      await _sendEmailNotification(event, tile);
     }
   }
 

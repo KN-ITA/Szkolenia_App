@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'app_state.dart';
+import 'settings_page.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -41,6 +42,18 @@ class HomePage extends StatelessWidget {
       appBar: AppBar(
         title: Text(state.config.appName),
         elevation: 2,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.settings),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const SettingsPage()),
+              );
+            },
+            tooltip: 'Ustawienia',
+          ),
+        ],
       ),
       body: tiles.isEmpty
           ? const Center(child: Text('Brak dostępnych kafelków'))
