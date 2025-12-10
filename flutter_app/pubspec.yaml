@@ -1,0 +1,20 @@
+name: flutter_app
+description: Flutter app with event subscription tiles and notifications
+publish_to: 'none'
+version: 1.0.0
+
+environment:
+  sdk: ">=2.18.0 <4.0.0"
+  flutter: ">=3.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  provider: ^6.0.5
+  flutter_local_notifications: ^17.0.0
+  timezone: ^0.9.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/app-config.json

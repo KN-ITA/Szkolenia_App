@@ -1,0 +1,75 @@
+{
+  "appName": "Events Reminder",
+  "version": "1.0.0",
+  "notification": {
+    "defaultOffsetMinutes": 5
+  },
+  "tiles": [
+    {
+      "id": "match_1",
+      "type": "match",
+      "title": "Mecz: Legia Warszawa vs Wisła Kraków",
+      "description": "Liga polska",
+      "icon": "⚽",
+      "events": [
+        {
+          "id": "event_1",
+          "title": "Legia vs Wisła",
+          "startTime": "2025-12-15T18:00:00Z",
+          "timezone": "Europe/Warsaw"
+        }
+      ]
+    },
+    {
+      "id": "match_2",
+      "type": "match",
+      "title": "Mecz: Bayern vs Dortmund",
+      "description": "Bundesliga",
+      "icon": "⚽",
+      "events": [
+        {
+          "id": "event_2",
+          "title": "Bayern Monachium vs Borussia Dortmund",
+          "startTime": "2025-12-16T20:30:00Z",
+          "timezone": "Europe/Berlin"
+        }
+      ]
+    },
+    {
+      "id": "reminder_morning",
+      "type": "time_reminder",
+      "title": "Poranne przypomnienie",
+      "description": "Codziennie o 9:00",
+      "icon": "⏰",
+      "events": [
+        {
+          "id": "event_3",
+          "title": "Poranne przypomnienie",
+          "startTime": "2025-12-11T09:00:00Z",
+          "timezone": "Europe/Warsaw"
+        },
+        {
+          "id": "event_4",
+          "title": "Poranne przypomnienie",
+          "startTime": "2025-12-12T09:00:00Z",
+          "timezone": "Europe/Warsaw"
+        }
+      ]
+    },
+    {
+      "id": "reminder_evening",
+      "type": "time_reminder",
+      "title": "Wieczorne przypomnienie",
+      "description": "Testowe o 18:00",
+      "icon": "🌙",
+      "events": [
+        {
+          "id": "event_5",
+          "title": "Wieczorne przypomnienie",
+          "startTime": "2025-12-11T18:00:00Z",
+          "timezone": "Europe/Warsaw"
+        }
+      ]
+    }
+  ]
+}
